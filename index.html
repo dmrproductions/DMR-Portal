@@ -6,21 +6,59 @@
   <title>DMR Command Center</title>
   <style>
     /* -------------------------------------------------------------
-       1. CINEMATIC ANIMATION ENGINE
+       1. PRODUCTION VALUE INTRO SEQUENCES (THE ANIMATIONS)
     ------------------------------------------------------------- */
-    @keyframes dmrTextReveal {
+    
+    /* Center logo spinning and scaling up on entrance */
+    @keyframes logoSpinEntrance {
       0% {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translate(-50%, -50%) scale(0.3) rotateY(180deg);
+        filter: blur(8px) brightness(2);
+      }
+      50% {
+        opacity: 1;
+        filter: blur(0) brightness(1.2);
+      }
+      80% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+        filter: brightness(1);
       }
       100% {
-        opacity: 1;
-        transform: translateY(0);
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.1) rotateY(-10deg);
+        filter: blur(4px);
+        visibility: hidden;
       }
     }
 
+    /* Entire black mask sheet slides away north after logo finish */
+    @keyframes dismissSplashSheet {
+      0% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+
+    /* permanent top bar logo scales down smoothly into position */
+    @keyframes headerLogoSettle {
+      0% { opacity: 0; transform: scale(1.3); filter: blur(4px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+
+    /* Interactive image panels expanding out vertically on reveal */
+    @keyframes panelRevealVertical {
+      0% { flex: 0 1 0% !important; opacity: 0; }
+      100% { flex: 1 !important; opacity: 1; }
+    }
+
+    /* Typography glide-in script */
+    @keyframes dmrTextReveal {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
     /* -------------------------------------------------------------
-       2. MASTER CORE RESET
+       2. MASTER LAYOUT SETUPS
     ------------------------------------------------------------- */
     * {
       box-sizing: border-box;
@@ -39,7 +77,37 @@
     }
 
     /* -------------------------------------------------------------
-       3. STRUCTURAL GRID
+       3. INTRO SPINNER SPLASH SCREEN (Self-Destructs at 2.6s)
+    ------------------------------------------------------------- */
+    .splash-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000000;
+      z-index: 999999;
+      animation: dismissSplashSheet 0.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      animation-delay: 2.3s;
+    }
+
+    .spinning-center-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 340px;
+      max-width: 80%;
+      height: auto;
+      transform: translate(-50%, -50%);
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      opacity: 0;
+      animation: logoSpinEntrance 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation-delay: 0.1s;
+    }
+
+    /* -------------------------------------------------------------
+       4. THE BACKEND SYSTEM GRID
     ------------------------------------------------------------- */
     .dmr-command-center {
       width: 100vw;
@@ -64,10 +132,12 @@
       height: 44px;
       width: auto;
       display: block;
+      opacity: 0;
+      animation: headerLogoSettle 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation-delay: 2.5s; /* Fires right as center overlay parts */
     }
 
     .command-pane {
-      flex: 1;
       width: 100%;
       position: relative;
       background-size: cover;
@@ -77,12 +147,18 @@
       align-items: center;
       padding: 0 80px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+      will-change: flex, filter;
+      
+      /* Panels scale up outward on dynamic launch */
+      flex: 0 1 0% !important;
+      opacity: 0;
+      animation: panelRevealVertical 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation-delay: 2.4s;
     }
 
     .command-pane:last-child { border-bottom: none; }
 
-    /* Background Textures */
+    /* Custom Layer Textures */
     .pane-1 { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200'); }
     .pane-2 { background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200'); }
     .pane-3 { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('https://gcp-na-images.contentstack.com/v3/assets/bltea6093859af6183b/blt7f0b59e913441552/6988634f3c16395711459b2b/zzatmosphere_091108_1180.jpg?branch=production'); }
@@ -91,8 +167,9 @@
 
     @media (min-width: 769px) {
       .command-pane:hover {
-        flex: 1.75;
+        flex: 1.75 !important;
         filter: brightness(1.2);
+        transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
       }
     }
 
@@ -103,35 +180,39 @@
     }
 
     /* -------------------------------------------------------------
-       4. TYPOGRAPHY ANIMATION CODES
+       5. INTERIOR TEXT TIMELINES (Synced to load after grid unfolds)
     ------------------------------------------------------------- */
     .pane-idx, 
     .pane-content .pane-title, 
     .pane-content .pane-desc {
       opacity: 0;
-      animation: dmrTextReveal 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation: dmrTextReveal 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
 
-    /* Elegant Staggered Delays */
-    .pane-1 .pane-idx { animation-delay: 0.1s; }
-    .pane-1 .pane-title { animation-delay: 0.2s; }
-    .pane-1 .pane-desc { animation-delay: 0.3s; }
+    /* Row 1 Delays */
+    .pane-1 .pane-idx { animation-delay: 2.9s; }
+    .pane-1 .pane-title { animation-delay: 3.0s; }
+    .pane-1 .pane-desc { animation-delay: 3.1s; }
 
-    .pane-2 .pane-idx { animation-delay: 0.25s; }
-    .pane-2 .pane-title { animation-delay: 0.35s; }
-    .pane-2 .pane-desc { animation-delay: 0.45s; }
+    /* Row 2 Delays */
+    .pane-2 .pane-idx { animation-delay: 3.05s; }
+    .pane-2 .pane-title { animation-delay: 3.15s; }
+    .pane-2 .pane-desc { animation-delay: 3.25s; }
 
-    .pane-3 .pane-idx { animation-delay: 0.4s; }
-    .pane-3 .pane-title { animation-delay: 0.5s; }
-    .pane-3 .pane-desc { animation-delay: 0.6s; }
+    /* Row 3 Delays */
+    .pane-3 .pane-idx { animation-delay: 3.2s; }
+    .pane-3 .pane-title { animation-delay: 3.3s; }
+    .pane-3 .pane-desc { animation-delay: 3.4s; }
 
-    .pane-4 .pane-idx { animation-delay: 0.55s; }
-    .pane-4 .pane-title { animation-delay: 0.65s; }
-    .pane-4 .pane-desc { animation-delay: 0.75s; }
+    /* Row 4 Delays */
+    .pane-4 .pane-idx { animation-delay: 3.35s; }
+    .pane-4 .pane-title { animation-delay: 3.45s; }
+    .pane-4 .pane-desc { animation-delay: 3.55s; }
 
-    .pane-5 .pane-idx { animation-delay: 0.7s; }
-    .pane-5 .pane-title { animation-delay: 0.8s; }
-    .pane-5 .pane-desc { animation-delay: 0.9s; }
+    /* Row 5 Delays */
+    .pane-5 .pane-idx { animation-delay: 3.5s; }
+    .pane-5 .pane-title { animation-delay: 3.6s; }
+    .pane-5 .pane-desc { animation-delay: 3.7s; }
 
     .pane-idx {
       display: block;
@@ -141,7 +222,7 @@
       margin-bottom: 4px;
     }
     .pane-1 .pane-idx, .pane-2 .pane-idx, .pane-3 .pane-idx, .pane-4 .pane-idx, .pane-5 .pane-idx {
-      opacity: 0.4; /* Final lock transparency */
+      opacity: 0.4;
     }
     .pane-content .pane-title {
       font-size: 2.3rem;
@@ -160,25 +241,49 @@
     }
 
     /* -------------------------------------------------------------
-       5. MOBILE BREAKPOINT
+       6. MOBILE DEVICE PORT SYSTEMS
     ------------------------------------------------------------- */
     @media (max-width: 768px) {
       body, html { overflow-y: auto; }
       .dmr-command-center { height: auto; min-height: 100vh; }
       .brand-header { padding: 16px 0; }
       .dmr-logo { height: 32px; }
-      .command-pane { padding: 45px 35px; height: 18vh; flex: none; }
-      .command-pane:hover { flex: none; }
+      
+      .command-pane { 
+        padding: 45px 35px; 
+        height: 18vh; 
+        flex: none !important;
+        /* Snappier expansion on phone displays */
+        animation: panelRevealVertical 0.5s ease-out forwards;
+        animation-delay: 2.2s;
+      }
+      .command-pane:hover { flex: none !important; }
+      
+      /* Bring down text timeline parameters for tighter mobile loading windows */
+      .pane-1 .pane-idx, .pane-1 .pane-title, .pane-1 .pane-desc,
+      .pane-2 .pane-idx, .pane-2 .pane-title, .pane-2 .pane-desc,
+      .pane-3 .pane-idx, .pane-3 .pane-title, .pane-3 .pane-desc,
+      .pane-4 .pane-idx, .pane-4 .pane-title, .pane-4 .pane-desc,
+      .pane-5 .pane-idx, .pane-5 .pane-title, .pane-5 .pane-desc {
+        animation-delay: 2.6s !important;
+      }
+      
       .pane-content .pane-title { font-size: 1.6rem; letter-spacing: 4px; }
       .pane-content .pane-desc { font-size: 0.75rem; letter-spacing: 2px; }
+      
+      .spinning-center-logo { width: 240px; }
     }
   </style>
 </head>
 <body>
 
+  <div class="splash-overlay">
+    <img src="https://www.dmrproductions.online/uploads/1/0/6/4/106476285/dmr-logo-white-clean_orig.png" alt="DMR Launching" class="spinning-center-logo">
+  </div>
+
   <div class="dmr-command-center">
     <div class="brand-header">
-      <img src="https://www.dmrproductions.online/uploads/1/0/6/4/106476285/dmr-logo-white-clean_orig.png" alt="DMR Productions Logo" class="dmr-logo">
+      <img src="https://www.dmrproductions.online/uploads/1/0/6/4/106476285/dmr-logo-white-clean_orig.png" alt="DMR Productions" class="dmr-logo">
     </div>
     
     <a href="/shows.html" target="_top" class="command-pane pane-1">
