@@ -6,59 +6,61 @@
   <title>DMR Command Center</title>
   <style>
     /* -------------------------------------------------------------
-       1. PRODUCTION VALUE INTRO SEQUENCES (THE ANIMATIONS)
+       1. PRODUCTION VALUE ENGINE (TIMED ANIMATIONS)
     ------------------------------------------------------------- */
     
-    /* Center logo spinning and scaling up on entrance */
-    @keyframes logoSpinEntrance {
+    /* Center logo spins, holds, then glides elegantly upward to the top center */
+    @keyframes logoSpinAndRise {
       0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.3) rotateY(180deg);
+        transform: translate(-50%, -50%) scale(0.4) rotateY(270deg);
         filter: blur(8px) brightness(2);
       }
-      50% {
-        opacity: 1;
-        filter: blur(0) brightness(1.2);
-      }
-      80% {
+      20% {
         opacity: 1;
         transform: translate(-50%, -50%) scale(1) rotateY(0deg);
-        filter: brightness(1);
+        filter: blur(0) brightness(1);
       }
+      65% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+        top: 50%;
+      }
+      /* The Breakout Move: Glides smoothly up to the exact top-center position */
       100% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(1.1) rotateY(-10deg);
-        filter: blur(4px);
-        visibility: hidden;
+        transform: translate(-50%, 0) scale(0.4) rotateY(0deg);
+        top: 24px;
+        filter: blur(2px);
       }
     }
 
-    /* Entire black mask sheet slides away north after logo finish */
+    /* Black mask clears field of view precisely as the logo finishes its ascent */
     @keyframes dismissSplashSheet {
       0% { opacity: 1; visibility: visible; }
       100% { opacity: 0; visibility: hidden; pointer-events: none; }
     }
 
-    /* permanent top bar logo scales down smoothly into position */
+    /* Permanent top logo fades in right as the moving intro logo lands on its mark */
     @keyframes headerLogoSettle {
-      0% { opacity: 0; transform: scale(1.3); filter: blur(4px); }
+      0% { opacity: 0; transform: scale(0.8); filter: blur(4px); }
       100% { opacity: 1; transform: scale(1); filter: blur(0); }
     }
 
-    /* Interactive image panels expanding out vertically on reveal */
+    /* Content stacks expand outward vertically */
     @keyframes panelRevealVertical {
       0% { flex: 0 1 0% !important; opacity: 0; }
       100% { flex: 1 !important; opacity: 1; }
     }
 
-    /* Typography glide-in script */
+    /* Typography elegant center pop */
     @keyframes dmrTextReveal {
-      0% { opacity: 0; transform: translateY(18px); }
+      0% { opacity: 0; transform: translateY(20px); }
       100% { opacity: 1; transform: translateY(0); }
     }
 
     /* -------------------------------------------------------------
-       2. MASTER LAYOUT SETUPS
+       2. MASTER CORE RESET
     ------------------------------------------------------------- */
     * {
       box-sizing: border-box;
@@ -77,7 +79,7 @@
     }
 
     /* -------------------------------------------------------------
-       3. INTRO SPINNER SPLASH SCREEN (Self-Destructs at 2.6s)
+       3. INTRO SPINNER SPLASH OVERLAY (Extended Timing)
     ------------------------------------------------------------- */
     .splash-overlay {
       position: fixed;
@@ -87,27 +89,27 @@
       height: 100vh;
       background: #000000;
       z-index: 999999;
-      animation: dismissSplashSheet 0.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
-      animation-delay: 2.3s;
+      animation: dismissSplashSheet 0.6s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      animation-delay: 3.5s; /* Logo gets 3.5 seconds of clean screen space */
     }
 
     .spinning-center-logo {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 340px;
-      max-width: 80%;
+      width: 360px;
+      max-width: 85%;
       height: auto;
       transform: translate(-50%, -50%);
-      perspective: 1000px;
+      perspective: 1200px;
       transform-style: preserve-3d;
       opacity: 0;
-      animation: logoSpinEntrance 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-      animation-delay: 0.1s;
+      animation: logoSpinAndRise 3.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation-delay: 0.2s;
     }
 
     /* -------------------------------------------------------------
-       4. THE BACKEND SYSTEM GRID
+       4. SYSTEM GRID CONTAINER
     ------------------------------------------------------------- */
     .dmr-command-center {
       width: 100vw;
@@ -133,8 +135,8 @@
       width: auto;
       display: block;
       opacity: 0;
-      animation: headerLogoSettle 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-      animation-delay: 2.5s; /* Fires right as center overlay parts */
+      animation: headerLogoSettle 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation-delay: 3.6s; /* Instantly snaps in right as spinning logo reaches top center */
     }
 
     .command-pane {
@@ -145,20 +147,21 @@
       text-decoration: none;
       display: flex;
       align-items: center;
+      justify-content: center; /* Absolute text centering horizontally */
       padding: 0 80px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       will-change: flex, filter;
       
-      /* Panels scale up outward on dynamic launch */
+      /* Stacks deploy dynamically on finish of logo ascent */
       flex: 0 1 0% !important;
       opacity: 0;
       animation: panelRevealVertical 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-      animation-delay: 2.4s;
+      animation-delay: 3.6s;
     }
 
     .command-pane:last-child { border-bottom: none; }
 
-    /* Custom Layer Textures */
+    /* Custom Row Textures */
     .pane-1 { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200'); }
     .pane-2 { background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200'); }
     .pane-3 { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('https://gcp-na-images.contentstack.com/v3/assets/bltea6093859af6183b/blt7f0b59e913441552/6988634f3c16395711459b2b/zzatmosphere_091108_1180.jpg?branch=production'); }
@@ -167,81 +170,81 @@
 
     @media (min-width: 769px) {
       .command-pane:hover {
-        flex: 1.75 !important;
-        filter: brightness(1.2);
-        transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+        flex: 1.9 !important; /* Maximized interaction scaling for desktop */
+        filter: brightness(1.25);
+        transition: flex 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
       }
     }
 
     .pane-content {
       z-index: 5;
       width: 100%;
+      text-align: center; /* Forces internal text strings to center align */
       pointer-events: none;
     }
 
     /* -------------------------------------------------------------
-       5. INTERIOR TEXT TIMELINES (Synced to load after grid unfolds)
+       5. DESKTOP TYPOGRAPHY (Maximized Mass & Presence)
     ------------------------------------------------------------- */
     .pane-idx, 
     .pane-content .pane-title, 
     .pane-content .pane-desc {
       opacity: 0;
-      animation: dmrTextReveal 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation: dmrTextReveal 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
 
-    /* Row 1 Delays */
-    .pane-1 .pane-idx { animation-delay: 2.9s; }
-    .pane-1 .pane-title { animation-delay: 3.0s; }
-    .pane-1 .pane-desc { animation-delay: 3.1s; }
+    /* Sync text load to clear the expanded 3.5s intro timeline */
+    .pane-1 .pane-idx { animation-delay: 4.1s; }
+    .pane-1 .pane-title { animation-delay: 4.2s; }
+    .pane-1 .pane-desc { animation-delay: 4.3s; }
 
-    /* Row 2 Delays */
-    .pane-2 .pane-idx { animation-delay: 3.05s; }
-    .pane-2 .pane-title { animation-delay: 3.15s; }
-    .pane-2 .pane-desc { animation-delay: 3.25s; }
+    .pane-2 .pane-idx { animation-delay: 4.25s; }
+    .pane-2 .pane-title { animation-delay: 4.35s; }
+    .pane-2 .pane-desc { animation-delay: 4.45s; }
 
-    /* Row 3 Delays */
-    .pane-3 .pane-idx { animation-delay: 3.2s; }
-    .pane-3 .pane-title { animation-delay: 3.3s; }
-    .pane-3 .pane-desc { animation-delay: 3.4s; }
+    .pane-3 .pane-idx { animation-delay: 4.4s; }
+    .pane-3 .pane-title { animation-delay: 4.5s; }
+    .pane-3 .pane-desc { animation-delay: 4.6s; }
 
-    /* Row 4 Delays */
-    .pane-4 .pane-idx { animation-delay: 3.35s; }
-    .pane-4 .pane-title { animation-delay: 3.45s; }
-    .pane-4 .pane-desc { animation-delay: 3.55s; }
+    .pane-4 .pane-idx { animation-delay: 4.55s; }
+    .pane-4 .pane-title { animation-delay: 4.65s; }
+    .pane-4 .pane-desc { animation-delay: 4.75s; }
 
-    /* Row 5 Delays */
-    .pane-5 .pane-idx { animation-delay: 3.5s; }
-    .pane-5 .pane-title { animation-delay: 3.6s; }
-    .pane-5 .pane-desc { animation-delay: 3.7s; }
+    .pane-5 .pane-idx { animation-delay: 4.7s; }
+    .pane-5 .pane-title { animation-delay: 4.8s; }
+    .pane-5 .pane-desc { animation-delay: 4.9s; }
 
     .pane-idx {
       display: block;
-      font-size: 0.85rem;
+      font-size: 1rem; /* Scaled up from 0.85rem */
+      font-weight: 400;
       color: #ffffff;
-      letter-spacing: 4px;
-      margin-bottom: 4px;
+      letter-spacing: 6px;
+      margin-bottom: 6px;
     }
     .pane-1 .pane-idx, .pane-2 .pane-idx, .pane-3 .pane-idx, .pane-4 .pane-idx, .pane-5 .pane-idx {
-      opacity: 0.4;
+      opacity: 0.5; /* Richer presence visibility */
     }
+    
     .pane-content .pane-title {
-      font-size: 2.3rem;
-      font-weight: 700;
-      letter-spacing: 6px;
-      margin: 0 0 4px 0;
+      font-size: 3.4rem; /* Broadened up from 2.3rem for striking desktop mass */
+      font-weight: 800; /* Maximum bold style depth */
+      letter-spacing: 10px; /* Sweeping luxury tracking */
+      margin: 0 0 6px 0;
       color: #ffffff;
-      text-shadow: 0 2px 15px rgba(0,0,0,0.8);
+      text-shadow: 0 4px 20px rgba(0,0,0,0.9);
     }
+    
     .pane-content .pane-desc {
-      font-size: 0.85rem;
-      font-weight: 300;
-      letter-spacing: 3px;
+      font-size: 1.1rem; /* Increased size to match title balance */
+      font-weight: 400;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      color: #dddddd;
+      color: #e5e5e5;
     }
 
     /* -------------------------------------------------------------
-       6. MOBILE DEVICE PORT SYSTEMS
+       6. MOBILE DEVICE SYSTEM (Preserved Balance Layout)
     ------------------------------------------------------------- */
     @media (max-width: 768px) {
       body, html { overflow-y: auto; }
@@ -253,22 +256,23 @@
         padding: 45px 35px; 
         height: 18vh; 
         flex: none !important;
-        /* Snappier expansion on phone displays */
         animation: panelRevealVertical 0.5s ease-out forwards;
-        animation-delay: 2.2s;
+        animation-delay: 3.2s; /* Snappier deployment speed for handheld views */
       }
       .command-pane:hover { flex: none !important; }
       
-      /* Bring down text timeline parameters for tighter mobile loading windows */
+      /* Mobile fast-track text delays */
       .pane-1 .pane-idx, .pane-1 .pane-title, .pane-1 .pane-desc,
       .pane-2 .pane-idx, .pane-2 .pane-title, .pane-2 .pane-desc,
       .pane-3 .pane-idx, .pane-3 .pane-title, .pane-3 .pane-desc,
       .pane-4 .pane-idx, .pane-4 .pane-title, .pane-4 .pane-desc,
       .pane-5 .pane-idx, .pane-5 .pane-title, .pane-5 .pane-desc {
-        animation-delay: 2.6s !important;
+        animation-delay: 3.6s !important;
       }
       
-      .pane-content .pane-title { font-size: 1.6rem; letter-spacing: 4px; }
+      /* Scaled down mobile sizes to prevent screen edge overflow clipping */
+      .pane-idx { font-size: 0.7rem; letter-spacing: 4px; }
+      .pane-content .pane-title { font-size: 1.8rem; font-weight: 700; letter-spacing: 4px; }
       .pane-content .pane-desc { font-size: 0.75rem; letter-spacing: 2px; }
       
       .spinning-center-logo { width: 240px; }
