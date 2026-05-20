@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DMR Command Center</title>
+  <style>
+    /* -------------------------------------------------------------
+       1. CINEMATIC ANIMATION ENGINE
+    ------------------------------------------------------------- */
+    @keyframes dmrTextReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       2. MASTER CORE RESET
+    ------------------------------------------------------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body, html {
+      background-color: #000000;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* -------------------------------------------------------------
+       3. STRUCTURAL GRID
+    ------------------------------------------------------------- */
+    .dmr-command-center {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #000000;
+    }
+
+    .brand-header {
+      width: 100%;
+      background: #000000;
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .dmr-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .command-pane {
+      flex: 1;
+      width: 100%;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      padding: 0 80px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.4s ease;
+    }
+
+    .command-pane:last-child { border-bottom: none; }
+
+    /* Background Textures */
+    .pane-1 { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200'); }
+    .pane-2 { background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200'); }
+    .pane-3 { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('https://gcp-na-images.contentstack.com/v3/assets/bltea6093859af6183b/blt7f0b59e913441552/6988634f3c16395711459b2b/zzatmosphere_091108_1180.jpg?branch=production'); }
+    .pane-4 { background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?q=80&w=1200'); }
+    .pane-5 { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1200'); }
+
+    @media (min-width: 769px) {
+      .command-pane:hover {
+        flex: 1.75;
+        filter: brightness(1.2);
+      }
+    }
+
+    .pane-content {
+      z-index: 5;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    /* -------------------------------------------------------------
+       4. TYPOGRAPHY ANIMATION CODES
+    ------------------------------------------------------------- */
+    .pane-idx, 
+    .pane-content .pane-title, 
+    .pane-content .pane-desc {
+      opacity: 0;
+      animation: dmrTextReveal 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    /* Elegant Staggered Delays */
+    .pane-1 .pane-idx { animation-delay: 0.1s; }
+    .pane-1 .pane-title { animation-delay: 0.2s; }
+    .pane-1 .pane-desc { animation-delay: 0.3s; }
+
+    .pane-2 .pane-idx { animation-delay: 0.25s; }
+    .pane-2 .pane-title { animation-delay: 0.35s; }
+    .pane-2 .pane-desc { animation-delay: 0.45s; }
+
+    .pane-3 .pane-idx { animation-delay: 0.4s; }
+    .pane-3 .pane-title { animation-delay: 0.5s; }
+    .pane-3 .pane-desc { animation-delay: 0.6s; }
+
+    .pane-4 .pane-idx { animation-delay: 0.55s; }
+    .pane-4 .pane-title { animation-delay: 0.65s; }
+    .pane-4 .pane-desc { animation-delay: 0.75s; }
+
+    .pane-5 .pane-idx { animation-delay: 0.7s; }
+    .pane-5 .pane-title { animation-delay: 0.8s; }
+    .pane-5 .pane-desc { animation-delay: 0.9s; }
+
+    .pane-idx {
+      display: block;
+      font-size: 0.85rem;
+      color: #ffffff;
+      letter-spacing: 4px;
+      margin-bottom: 4px;
+    }
+    .pane-1 .pane-idx, .pane-2 .pane-idx, .pane-3 .pane-idx, .pane-4 .pane-idx, .pane-5 .pane-idx {
+      opacity: 0.4; /* Final lock transparency */
+    }
+    .pane-content .pane-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: 6px;
+      margin: 0 0 4px 0;
+      color: #ffffff;
+      text-shadow: 0 2px 15px rgba(0,0,0,0.8);
+    }
+    .pane-content .pane-desc {
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #dddddd;
+    }
+
+    /* -------------------------------------------------------------
+       5. MOBILE BREAKPOINT
+    ------------------------------------------------------------- */
+    @media (max-width: 768px) {
+      body, html { overflow-y: auto; }
+      .dmr-command-center { height: auto; min-height: 100vh; }
+      .brand-header { padding: 16px 0; }
+      .dmr-logo { height: 32px; }
+      .command-pane { padding: 45px 35px; height: 18vh; flex: none; }
+      .command-pane:hover { flex: none; }
+      .pane-content .pane-title { font-size: 1.6rem; letter-spacing: 4px; }
+      .pane-content .pane-desc { font-size: 0.75rem; letter-spacing: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dmr-command-center">
+    <div class="brand-header">
+      <img src="https://www.dmrproductions.online/uploads/1/0/6/4/106476285/dmr-logo-white-clean_orig.png" alt="DMR Productions Logo" class="dmr-logo">
+    </div>
+    
+    <a href="/shows.html" target="_top" class="command-pane pane-1">
+      <div class="pane-content">
+        <span class="pane-idx">01</span>
+        <h2 class="pane-title">SHOWS</h2>
+        <p class="pane-desc">The Live Runway & Collections</p>
+      </div>
+    </a>
+
+    <a href="/magazine.html" target="_top" class="command-pane pane-2">
+      <div class="pane-content">
+        <span class="pane-idx">02</span>
+        <h2 class="pane-title">MAGAZINE</h2>
+        <p class="pane-desc">FITC Editorial & Style Archives</p>
+      </div>
+    </a>
+
+    <a href="/streaming.html" target="_top" class="command-pane pane-3">
+      <div class="pane-content">
+        <span class="pane-idx">03</span>
+        <h2 class="pane-title">STREAMING</h2>
+        <p class="pane-desc">The Fashion Channel Network</p>
+      </div>
+    </a>
+
+    <a href="https://dmr-newsletter.beehiiv.com/" target="_blank" class="command-pane pane-4">
+      <div class="pane-content">
+        <span class="pane-idx">04</span>
+        <h2 class="pane-title">BEEHIVE</h2>
+        <p class="pane-desc">Editorial Newsletter & Blog Insights</p>
+      </div>
+    </a>
+
+    <a href="/castings.html" target="_top" class="command-pane pane-5">
+      <div class="pane-content">
+        <span class="pane-idx">05</span>
+        <h2 class="pane-title">CASTINGS</h2>
+        <p class="pane-desc">Model Registration & Designer Scouting</p>
+      </div>
+    </a>
+  </div>
+
+</body>
+</html>
